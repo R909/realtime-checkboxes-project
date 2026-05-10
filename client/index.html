@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Realtime Checkbox Wall</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .background-glow {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      background: #2563eb;
+      filter: blur(150px);
+      opacity: 0.2;
+      top: -150px;
+      left: -100px;
+      z-index: -1;
+    }
+
+    .background-glow-2 {
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      background: #7c3aed;
+      filter: blur(150px);
+      opacity: 0.2;
+      bottom: -150px;
+      right: -100px;
+      z-index: -1;
+    }
+
+    .container {
+      width: 95%;
+      max-width: 1400px;
+      margin: auto;
+      padding: 30px 0;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1rem;
+    }
+
+    .grid-wrapper {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 25px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .topbar h2 {
+      font-size: 1.5rem;
+    }
+
+    .live-status {
+      background: #16a34a;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(28px, 1fr));
+      gap: 10px;
+    }
+
+    .grid input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      cursor: pointer;
+      accent-color: #3b82f6;
+      transition: transform 0.15s ease;
+    }
+
+    .grid input[type="checkbox"]:hover {
+      transform: scale(1.2);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 25px;
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="background-glow"></div>
+  <div class="background-glow-2"></div>
+
+  <div class="container">
+
+    <section class="hero">
+      <h1>Realtime Checkbox Wall</h1>
+      <p>
+        Click. Sync. Watch every user update live in real time.
+      </p>
+    </section>
+
+    <section class="grid-wrapper">
+
+      <div class="topbar">
+        <h2>Live Interactive Grid</h2>
+        <div class="live-status">● LIVE</div>
+      </div>
+
+      <div id="grid" class="grid"></div>
+
+    </section>
+
+    <div class="footer">
+      Powered by WebSockets • Redis • Node.js
+    </div>
+
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
